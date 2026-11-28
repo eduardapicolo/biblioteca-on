@@ -1,0 +1,59 @@
+from decimal import Decimal
+from typing import Protocol
+
+from biblioteca.domain.events import LivroDevolvido
+from biblioteca.domain.models import (
+    Emprestimo,
+    Livro,
+    Membro,
+    PerfilMembro,
+    Reserva,
+)
+
+
+class LivroRepository(Protocol):
+    def proximo_id(self) -> int: ...
+
+    def obter(self, livro_id: int) -> Livro | None: ...
+
+    def listar(self) -> list[Livro]: ...
+
+    def salvar(self, livro: Livro) -> None: ...
+
+
+class MembroRepository(Protocol):
+    def proximo_id(self) -> int: ...
+
+    def obter(self, membro_id: int) -> Membro | None: ...
+
+    def listar(self) -> list[Membro]: ...
+
+    def salvar(self, membro: Membro) -> None: ...
+
+
+class EmprestimoRepository(Protocol):
+    def proximo_id(self) -> int: ...
+
+    def obter(self, emprestimo_id: int) -> Emprestimo | None: ...
+
+    def ativo_do_livro(self, livro_id: int) -> Emprestimo | None: ...
+
+    def salvar(self, emprestimo: Emprestimo) -> None: ...
+
+
+class ReservaRepository(Protocol):
+    def proximo_id(self) -> int: ...
+
+    def salvar(self, reserva: Reserva) -> None: ...
+
+    def primeira_da_fila(self, livro_id: int) -> Reserva | None: ...
+
+    def remover(self, reserva_id: int) -> None: ...
+
+
+class PoliticaMulta(Protocol):
+    def calcular(self, perfil: PerfilMembro, dias_atraso: int) -> Decimal: ...
+
+
+class PublicadorDeEventos(Protocol):
+    def publicar(self, evento: LivroDevolvido) -> None: ...
