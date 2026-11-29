@@ -1,6 +1,6 @@
 # ADR-0002: Repositórios em memória para os dados
 
-- **Status:** Aceito
+- **Status:** Substituído pelo [ADR-0006](0006-sqlite-substitui-memoria.md)
 - **Implementado em:** [PR #5](https://github.com/eduardapicolo/biblioteca-on/pull/5) (feat/repositorios-em-memoria)
 
 ## Contexto
