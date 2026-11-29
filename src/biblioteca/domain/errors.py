@@ -20,3 +20,7 @@ class EmprestimoNaoEncontradoError(BibliotecaError):
 
 class EmprestimoJaDevolvidoError(BibliotecaError):
     """O empréstimo já foi devolvido antes."""
+
+
+class LivroDisponivelError(BibliotecaError):
+    """O livro está disponível: não há motivo para reservar."""

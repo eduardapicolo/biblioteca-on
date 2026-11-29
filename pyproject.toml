@@ -11,7 +11,7 @@ ignore = ["PLR2004"]
 max-complexity = 8
 
 [tool.ruff.lint.pylint]
-max-args = 4
+max-args = 5
 
 [tool.ruff.format]
 quote-style = "double"
