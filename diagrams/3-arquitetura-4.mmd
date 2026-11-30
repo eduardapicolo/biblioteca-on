@@ -1,0 +1,36 @@
+flowchart TB
+    subgraph api["api/"]
+        rotas["rotas.py"]
+        observabilidade["observabilidade.py"]
+        container["container.py"]
+    end
+    subgraph application["application/"]
+        emprestimo["EmprestimoService"]
+        devolucao["DevolucaoService"]
+        reserva["ReservaService"]
+        cadastro["CadastroService"]
+        multa["CalculadoraDeMulta"]
+        eventos["PublicadorDeEventosSimples"]
+        notificador["NotificadorDeReserva"]
+        ports["ports.py (portas)"]
+    end
+    subgraph domain["domain/"]
+        politica["multa.py (Strategy)"]
+    end
+    subgraph infrastructure["infrastructure/"]
+        sqlite["sqlite.py"]
+        notificadores["notificadores.py"]
+    end
+    rotas -- "chamada" --> emprestimo
+    rotas -- "chamada" --> devolucao
+    rotas -- "chamada" --> reserva
+    rotas -- "chamada" --> cadastro
+    devolucao -- "chamada" --> multa
+    multa -- "chamada" --> politica
+    devolucao -- "evento: LivroDevolvido" --> eventos
+    eventos -- "evento: LivroDevolvido" --> notificador
+    notificador -- "chamada" --> notificadores
+    emprestimo -- "chamada" --> ports
+    sqlite -. "implementa" .-> ports
+    container -- "chamada: monta as dependências" --> sqlite
+    observabilidade -- "chamada: SELECT 1" --> sqlite

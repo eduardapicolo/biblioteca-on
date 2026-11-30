@@ -1,0 +1,23 @@
+sequenceDiagram
+    actor B as Bibliotecário
+    participant R as rotas (API)
+    participant D as DevolucaoService
+    participant M as CalculadoraDeMulta
+    participant P as PoliticaMultaPorPerfil
+    participant E as EmprestimosSqlite
+    participant S as PublicadorDeEventosSimples
+    participant O as NotificadorDeReserva
+    participant N as Notificador
+    B->>R: POST /emprestimos/:id/devolucao
+    R->>D: devolver(id, hoje)
+    D->>E: obter(id)
+    E-->>D: Emprestimo
+    D->>M: calcular(emprestimo, hoje)
+    M->>P: calcular(perfil, dias_atraso)
+    P-->>M: multa
+    M-->>D: multa
+    D->>E: salvar(emprestimo devolvido)
+    D->>S: publicar(LivroDevolvido)
+    S->>O: atualizar(evento)
+    O->>N: notificar(destinatario, mensagem)
+    R-->>B: 200 com o empréstimo

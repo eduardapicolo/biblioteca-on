@@ -1,0 +1,6 @@
+flowchart LR
+    bibliotecario["Bibliotecário<br/>(pessoa)"]
+    sistema["BibliotecaOn<br/>(sistema)"]
+    leitor["Leitor<br/>(recebe aviso de reserva)"]
+    bibliotecario -- "chamada HTTP" --> sistema
+    sistema -- "fluxo: mensagem de aviso (simulada em log)" --> leitor

@@ -1,0 +1,17 @@
+classDiagram
+
+
+    class PoliticaMultaPorPerfil {
+        +calcular(perfil, dias_atraso) Decimal
+    }
+    class EstrategiaDeMulta {
+        <<abstract>>
+        +calcular(dias_atraso) Decimal
+    }
+    class MultaAluno
+    class MultaProfessor
+    class MultaVisitante
+    PoliticaMultaPorPerfil o-- EstrategiaDeMulta
+    EstrategiaDeMulta <|-- MultaAluno
+    EstrategiaDeMulta <|-- MultaProfessor
+    EstrategiaDeMulta <|-- MultaVisitante

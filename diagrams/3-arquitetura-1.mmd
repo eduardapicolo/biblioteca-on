@@ -1,0 +1,6 @@
+flowchart LR
+    api["api/<br/>rotas, erros, container"] --> application["application/<br/>serviços e portas"]
+    application --> domain["domain/<br/>entidades e regras"]
+    infrastructure["infrastructure/<br/>SQLite, notificadores, logs"] -. "implementa as portas" .-> application
+    infrastructure --> domain
+    api -. "monta as implementações" .-> infrastructure

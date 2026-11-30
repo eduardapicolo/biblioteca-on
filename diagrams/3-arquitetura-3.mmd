@@ -1,0 +1,10 @@
+flowchart LR
+    bibliotecario["Bibliotecário"]
+    subgraph docker["Contêiner Docker (ADR-0004)"]
+        api["API FastAPI<br/>(Python 3.12)"]
+    end
+    banco[("SQLite<br/>arquivo biblioteca.db")]
+    saida["Saída padrão<br/>(logs JSON)"]
+    bibliotecario -- "chamada HTTP/JSON" --> api
+    api -- "arquivo: leitura e escrita SQL" --> banco
+    api -- "fluxo: logs estruturados" --> saida
