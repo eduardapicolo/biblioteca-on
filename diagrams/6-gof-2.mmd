@@ -1,0 +1,21 @@
+classDiagram
+    class CriadorDeNotificador {
+        <<abstract>>
+        +criar_notificador() Notificador
+        +notificar(destinatario, mensagem)
+    }
+    class Notificador {
+        <<abstract>>
+        +enviar(destinatario, mensagem)
+    }
+    class CriadorEmail
+    class CriadorSms
+    class NotificadorEmail
+    class NotificadorSms
+    CriadorDeNotificador <|-- CriadorEmail
+    CriadorDeNotificador <|-- CriadorSms
+    Notificador <|-- NotificadorEmail
+    Notificador <|-- NotificadorSms
+    CriadorEmail ..> NotificadorEmail : cria
+    CriadorSms ..> NotificadorSms : cria
+    NotificadorDeReserva --> CriadorDeNotificador

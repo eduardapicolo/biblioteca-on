@@ -1,0 +1,18 @@
+classDiagram
+    class PublicadorDeEventosSimples {
+        +inscrever(observador)
+        +publicar(evento)
+    }
+    class ObservadorDeDevolucao {
+        <<abstract>>
+        +atualizar(evento)
+    }
+    class NotificadorDeReserva {
+        +atualizar(evento)
+    }
+    class DevolucaoService {
+        +devolver(emprestimo_id, hoje)
+    }
+    PublicadorDeEventosSimples o-- ObservadorDeDevolucao
+    ObservadorDeDevolucao <|-- NotificadorDeReserva
+    DevolucaoService ..> PublicadorDeEventosSimples : publica LivroDevolvido
